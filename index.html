@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5a1428">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Fer Quesada · Wedding Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{--vino:#5a1428;--vino2:#7a2238;--oro:#b8955a;--oroc:#f3d9a8;--crema:#faf6f0;--tinta:#2a1a1f;--gris:#8a7b80;--linea:#eadfd6;--ok:#2f7d5b;--warn:#b7791f;--bad:#a83232}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,sans-serif;background:var(--crema);color:var(--tinta);font-size:15px;-webkit-tap-highlight-color:transparent}
+a{color:var(--vino)}
+header.top{background:var(--vino);color:#fff;padding:14px 18px;position:sticky;top:0;z-index:5;padding-top:calc(14px + env(safe-area-inset-top))}
+.brand{font-family:'Great Vibes',cursive;font-size:30px;line-height:1;color:var(--oro)}
+.brand small{font-family:Montserrat;font-size:9px;letter-spacing:5px;color:#f3e7d8;display:block;margin-top:2px}
+main{padding:16px;padding-bottom:100px;max-width:760px;margin:auto}
+h2{font-family:'Cormorant Garamond',serif;font-size:25px;color:var(--vino);margin:6px 0 12px;font-weight:600}
+.card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.grid .card{margin:0}
+.stat b{font-size:19px;display:block;color:var(--vino)}
+.stat span{font-size:11px;color:var(--gris)}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--linea);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav.bottom a{flex:1;text-align:center;padding:9px 0;font-size:11px;color:var(--gris);text-decoration:none}
+nav.bottom a.on{color:var(--vino);font-weight:600}
+nav.bottom a i{display:block;font-style:normal;font-size:20px}
+.btn{background:var(--vino);color:#fff;border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:600;cursor:pointer;text-align:center}
+.btn.alt{background:#fff;color:var(--vino);border:1px solid var(--vino)}
+.btn.sm{padding:6px 10px;font-size:12px}
+.fab{position:fixed;right:18px;bottom:calc(80px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;font-size:28px;padding:0;box-shadow:0 6px 18px rgba(90,20,40,.35);z-index:6}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px 4px;scrollbar-width:none}
+.tabs a{white-space:nowrap;padding:8px 13px;border-radius:20px;background:#fff;border:1px solid var(--linea);font-size:13px;color:var(--tinta);text-decoration:none}
+.tabs a.on{background:var(--vino);color:#fff;border-color:var(--vino)}
+.row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--linea)}
+.row:last-child{border-bottom:0}
+.row .f{flex:1;min-width:0}
+.muted{color:var(--gris);font-size:12px}
+.pill{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:600;white-space:nowrap}
+.pill.si{background:#e2f2ea;color:var(--ok)}.pill.no{background:#f6e1e1;color:var(--bad)}.pill.pendiente{background:#fbf0dc;color:var(--warn)}
+.bar{height:7px;background:var(--linea);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--oro)}
+.chk{width:22px;height:22px;accent-color:var(--vino);flex:none}
+.done .f{text-decoration:line-through;color:var(--gris)}
+.icon{background:none;border:0;font-size:18px;cursor:pointer;padding:4px;text-decoration:none;flex:none}
+.hero{background:linear-gradient(135deg,var(--vino),var(--vino2));color:#fff;border-radius:16px;padding:18px;margin-bottom:12px;cursor:pointer}
+.hero .n{font-family:'Great Vibes',cursive;font-size:34px;color:var(--oroc);line-height:1.1}
+.cap::first-letter{text-transform:uppercase}
+.bodacard{cursor:pointer}
+.bodacard .n{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--vino);font-weight:600}
+#modal .bg{position:fixed;inset:0;background:rgba(30,10,15,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+#modal .sheet{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+label{display:block;font-size:12px;color:var(--gris);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--linea);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--tinta)}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:30}
+#toast.on{opacity:1}
+/* Invitación */
+.inv{min-height:100vh;background:var(--crema);text-align:center}
+.inv .cover{background:radial-gradient(circle at 50% 30%,var(--vino2),var(--vino));color:#fff;padding:64px 24px 48px}
+.inv .names{font-family:'Great Vibes',cursive;font-size:56px;color:var(--oroc);line-height:1.05;margin-top:14px}
+.inv .sec{padding:26px 24px;max-width:480px;margin:auto}
+.inv h3{font-family:'Cormorant Garamond',serif;font-size:27px;color:var(--vino);margin-bottom:8px;font-weight:600}
+.inv .frase{font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;line-height:1.4}
+.orn{color:var(--oro);letter-spacing:6px}
+.cd{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.cd div{border:1px solid rgba(243,217,168,.5);border-radius:10px;padding:8px 4px;min-width:62px}
+.cd b{font-size:22px;display:block;color:var(--oroc)}
+.cd span{font-size:9px;letter-spacing:2px}
+.rsvp{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:22px;max-width:440px;margin:0 16px 24px;margin-inline:auto}
+.rsvp .btn{width:100%;margin-top:8px}
+@media(min-width:480px){.rsvp{margin-inline:auto}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script>
+const KEY='fq_planner_v1';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const money=n=>(+n||0).toLocaleString('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0});
+const fdate=(d,o={weekday:'long',day:'numeric',month:'long',year:'numeric'})=>d?new Date(d+'T12:00').toLocaleDateString('es-MX',o):'—';
+const days=d=>Math.ceil((new Date(d+'T00:00')-new Date(new Date().toDateString()))/864e5);
+const sum=(a,k)=>a.reduce((n,x)=>n+(+x[k]||0),0);
+const minutos=h=>{const[a,b]=(h||'0:0').split(':');return((+a<6?+a+24:+a)*60)+(+b||0)};
+const EST={pendiente:'Pendiente',si:'Confirmado',no:'No asiste'};
+const CATS=['Salón','Banquete','Fotografía','Video','Música/DJ','Flores','Decoración','Pastel','Vestido','Iluminación','Mobiliario','Otro'];
+const PLANTILLA=[['12 meses antes','Definir presupuesto y estilo'],['12 meses antes','Reservar iglesia / civil'],['12 meses antes','Reservar salón o jardín'],['10 meses antes','Contratar fotografía y video'],['9 meses antes','Lista preliminar de invitados'],['8 meses antes','Banquete y degustación'],['6 meses antes','Vestido y traje'],['6 meses antes','Música / DJ / grupo'],['4 meses antes','Enviar invitaciones digitales'],['3 meses antes','Flores y decoración'],['2 meses antes','Pastel y mesa de postres'],['1 mes antes','Cerrar confirmaciones (RSVP)'],['1 mes antes','Acomodo de mesas'],['2 semanas antes','Programa final con proveedores'],['1 semana antes','Liquidar proveedores']];
+const PROGRAMA=[['17:00','Ceremonia'],['18:30','Cóctel de bienvenida'],['19:30','Entrada de los novios'],['20:00','Cena'],['21:00','Primer baile'],['21:15','¡Fiesta!'],['02:00','Fin del evento']];
+
+let S,cdT;
+function nuevaBoda(v){return Object.assign({id:uid(),novia:'',novio:'',fecha:'',hora:'17:00',tel:'',paquete:'Coordinación total',precio:0,presupuesto:0,invitadosEst:150,ceremonia:'',mapaC:'',recepcion:'',mapaR:'',notas:'',
+ frase:'Con la bendición de Dios y de nuestros padres, tenemos el honor de invitarte a celebrar nuestra boda',dress:'Formal',hashtag:'',
+ tareas:PLANTILLA.map(([cuando,t])=>({id:uid(),t,cuando,hecho:false})),proveedores:[],pagos:[],crono:[],invitados:[]},v)}
+function seed(){
+ const a=nuevaBoda({novia:'Valeria',novio:'Andrés',fecha:'2027-04-17',hora:'17:00',tel:'4491234567',precio:65000,presupuesto:450000,invitadosEst:180,
+  ceremonia:'Parroquia de San Antonio, Aguascalientes',recepcion:'Hacienda Los Arcos',hashtag:'#ValeYAndres2027',dress:'Formal · evitar el color blanco',notas:'Novia quiere flores en tonos vino y blanco. Mamá del novio pidió mesa cerca de la pista.'});
+ a.tareas.slice(0,7).forEach(t=>t.hecho=true);
+ a.proveedores=[['Salón','Hacienda Los Arcos',120000,60000],['Banquete','Banquetes Delicia',95000,30000],['Fotografía','Luz & Momento',28000,10000],['Música/DJ','DJ Ritmo',18000,5000]].map(([cat,nombre,costo,pagado])=>({id:uid(),cat,nombre,costo,pagado,tel:'',nota:''}));
+ a.pagos=[['2026-09-10','Anticipo',25000],['2026-11-10','Segundo pago',15000]].map(([fecha,concepto,monto])=>({id:uid(),fecha,concepto,monto}));
+ a.crono=PROGRAMA.map(([hora,act])=>({id:uid(),hora,act}));
+ a.invitados=[['Familia Hernández López',4,'si',4,'1'],['Familia Martínez',3,'pendiente',0,''],['Laura Gómez',2,'si',2,'3'],['Carlos Ruiz',1,'no',0,''],['Familia Pérez Díaz',5,'pendiente',0,''],['Ana y Jorge',2,'si',2,'3']]
+  .map(([nombre,pases,estado,confirmados,mesa])=>({id:uid(),nombre,pases,estado,confirmados,mesa,tel:''}));
+ const b=nuevaBoda({novia:'Sofía',novio:'Diego',fecha:'2027-09-25',hora:'18:00',paquete:'Coordinación parcial',precio:48000,presupuesto:320000,invitadosEst:120,ceremonia:'Jardín Las Palmas',recepcion:'Jardín Las Palmas'});
+ b.tareas[0].hecho=true;
+ b.pagos=[{id:uid(),fecha:'2026-12-01',concepto:'Anticipo',monto:15000}];
+ return{bodas:[a,b]};
+}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){} if(!S||!Array.isArray(S.bodas))S=seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1900)}
+const B=id=>S.bodas.find(b=>b.id===id);
+const go=p=>location.hash='#/'+p;
+const saldo=b=>(+b.precio||0)-sum(b.pagos,'monto');
+const avance=b=>b.tareas.length?b.tareas.filter(t=>t.hecho).length/b.tareas.length:0;
+function conteo(b){const g=b.invitados;return{fam:g.length,pases:sum(g,'pases'),conf:sum(g.filter(x=>x.estado==='si'),'confirmados'),pend:g.filter(x=>x.estado==='pendiente').length,no:g.filter(x=>x.estado==='no').length}}
+const stat=(l,v)=>`<div class="card stat"><b>${v}</b><span>${l}</span></div>`;
+const kv=(l,v,raw)=>`<div class="row"><span class="muted" style="width:105px;flex:none">${l}</span><span class="f">${raw?v:esc(v||'—')}</span></div>`;
+const telWa=t=>{t=(t||'').replace(/\D/g,'');return t.length===10?'52'+t:t};
+function copiar(x){(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>toast('Link copiado')).catch(()=>prompt('Copia el link:',x))}
+
+/* ---------- Formularios ---------- */
+function openForm(title,fields,vals,onSave,onDel){
+ $('#modal').innerHTML=`<div class="bg" onclick="if(event.target===this)closeModal()"><form class="sheet" id="frm"><h2>${title}</h2>${fields.map(([k,l,t='text',opts])=>`<label>${l}</label>${
+  t==='select'?`<select name="${k}">${opts.map(o=>{const[ov,ol]=Array.isArray(o)?o:[o,o];return`<option value="${esc(ov)}" ${vals[k]==ov?'selected':''}>${esc(ol)}</option>`}).join('')}</select>`
+  :t==='textarea'?`<textarea name="${k}" rows="4">${esc(vals[k])}</textarea>`
+  :`<input name="${k}" type="${t}" value="${esc(vals[k])}" ${t==='number'?'inputmode="decimal" step="any"':''}>`}`).join('')}
+  <div style="display:flex;gap:8px;margin-top:18px">${onDel?'<button type="button" class="btn alt" id="del" style="color:var(--bad);border-color:var(--bad)">Eliminar</button>':''}<button type="button" class="btn alt" onclick="closeModal()">Cancelar</button><button class="btn" style="flex:1">Guardar</button></div></form></div>`;
+ $('#frm').onsubmit=e=>{e.preventDefault();const v={};fields.forEach(([k,,t])=>{const x=e.target.elements[k].value;v[k]=t==='number'?(+x||0):x.trim()});closeModal();onSave(v)};
+ if(onDel)$('#del').onclick=onDel;
+ const first=$('#frm input,#frm textarea');if(first&&!vals[first.name])setTimeout(()=>first.focus(),50);
+}
+function closeModal(){$('#modal').innerHTML=''}
+const FORMS={
+ proveedor:[['cat','Categoría','select',CATS],['nombre','Nombre'],['tel','Teléfono / WhatsApp','tel'],['costo','Costo total','number'],['pagado','Pagado','number'],['nota','Notas']],
+ pago:[['fecha','Fecha','date'],['concepto','Concepto'],['monto','Monto','number']],
+ crono:[['hora','Hora','time'],['act','Actividad']],
+ invitado:[['nombre','Nombre / Familia'],['pases','Pases','number'],['tel','WhatsApp (10 dígitos)','tel'],['mesa','Mesa'],['estado','Estado','select',[['pendiente','Pendiente'],['si','Confirmado'],['no','No asiste']]],['confirmados','Personas confirmadas','number']],
+ tarea:[['t','Tarea'],['cuando','¿Cuándo? (ej. 3 meses antes)']]
+};
+const LIST={proveedor:'proveedores',pago:'pagos',crono:'crono',invitado:'invitados',tarea:'tareas'};
+const DEF={proveedor:{cat:'Salón'},pago:{fecha:new Date().toISOString().slice(0,10)},invitado:{pases:2,estado:'pendiente',confirmados:0},tarea:{hecho:false,cuando:'Pendientes'},crono:{}};
+function editItem(bid,tipo,iid){
+ const b=B(bid),arr=b[LIST[tipo]],it=iid?arr.find(x=>x.id===iid):{...DEF[tipo]};
+ openForm(iid?'Editar':'Agregar',FORMS[tipo],it,v=>{
+  if(tipo==='invitado'){v.pases=Math.max(1,v.pases);v.confirmados=v.estado==='si'?Math.min(v.confirmados||v.pases,v.pases):0}
+  if(iid)Object.assign(it,v);else arr.push(Object.assign({id:uid()},DEF[tipo],v));
+  save();render();toast('Guardado')},iid?()=>delItem(bid,tipo,iid):null);
+}
+function delItem(bid,tipo,iid){if(!confirm('¿Eliminar este registro?'))return;const b=B(bid);b[LIST[tipo]]=b[LIST[tipo]].filter(x=>x.id!==iid);save();closeModal();render()}
+const FB=[['novia','Nombre de la novia'],['novio','Nombre del novio'],['fecha','Fecha de la boda','date'],['hora','Hora de ceremonia','time'],['tel','Teléfono de los novios','tel'],
+ ['paquete','Paquete','select',['Coordinación total','Coordinación parcial','Coordinación del día']],['precio','Honorarios del paquete','number'],['presupuesto','Presupuesto total de la boda','number'],['invitadosEst','Invitados estimados','number'],
+ ['ceremonia','Lugar de la ceremonia'],['mapaC','Link Google Maps (ceremonia)','url'],['recepcion','Lugar de la recepción'],['mapaR','Link Google Maps (recepción)','url'],['notas','Notas','textarea']];
+function formBoda(id){const b=id?B(id):{};
+ openForm(id?'Editar boda':'Nueva boda',FB,id?b:{hora:'17:00',paquete:'Coordinación total',invitadosEst:150},v=>{
+  if(id){Object.assign(b,v);save();render();toast('Guardado')}
+  else{const n=nuevaBoda(v);S.bodas.push(n);save();go('boda/'+n.id)}})}
+function formInv(id){openForm('Editar invitación',[['frase','Frase de invitación','textarea'],['dress','Código de vestimenta'],['hashtag','Hashtag'],['mapaC','Link Google Maps (ceremonia)','url'],['mapaR','Link Google Maps (recepción)','url']],B(id),v=>{Object.assign(B(id),v);save();render();toast('Invitación actualizada')})}
+function delBoda(id){if(!confirm('¿Eliminar esta boda y toda su información?'))return;S.bodas=S.bodas.filter(b=>b.id!==id);save();go('bodas')}
+function tog(bid,tid){const t=B(bid).tareas.find(x=>x.id===tid);t.hecho=!t.hecho;save();render()}
+function masivo(bid){openForm('Agregar lista de invitados',[['txt','Un invitado por línea:  Nombre, pases, WhatsApp','textarea']],{},v=>{
+ const b=B(bid);let n=0;v.txt.split('\n').forEach(l=>{const[nombre,p,tel]=l.split(',').map(s=>(s||'').trim());if(nombre){b.invitados.push({id:uid(),nombre,pases:Math.max(1,+p||1),tel:tel||'',mesa:'',estado:'pendiente',confirmados:0});n++}});
+ save();render();toast(n+' invitados agregados')})}
+function cargarPrograma(bid){B(bid).crono=PROGRAMA.map(([hora,act])=>({id:uid(),hora,act}));save();render()}
+const linkInv=(b,g)=>location.href.split('#')[0]+'#/inv/'+b.id+(g?'/'+g.id:'');
+function waInv(bid,gid){const b=B(bid),g=b.invitados.find(x=>x.id===gid);
+ const txt=`Hola ${g.nombre} 💌\n${b.novia} & ${b.novio} tienen el honor de invitarte a su boda el ${fdate(b.fecha)}.\nTienes ${g.pases} pase(s) reservado(s). Confirma tu asistencia aquí:\n${linkInv(b,g)}`;
+ window.open('https://wa.me/'+telWa(g.tel)+'?text='+encodeURIComponent(txt),'_blank')}
+function exportar(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='respaldo-fq-'+new Date().toISOString().slice(0,10)+'.json';a.click()}
+function importar(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!Array.isArray(d.bodas))throw 0;S=d;save();render();toast('Respaldo restaurado')}).catch(()=>toast('Archivo no válido'))}
+
+/* ---------- Vistas ---------- */
+function bodaCard(b){const d=b.fecha?days(b.fecha):null,c=conteo(b),av=avance(b);
+ return`<div class="card bodacard" onclick="go('boda/${b.id}')"><div style="display:flex;justify-content:space-between;align-items:start;gap:8px"><div><div class="n">${esc(b.novia)} & ${esc(b.novio)}</div><div class="muted cap">${fdate(b.fecha)}</div></div><div style="text-align:right;flex:none"><b style="color:var(--vino);font-size:20px">${d===null?'—':d>=0?d:'✓'}</b><div class="muted">${d!==null&&d>=0?'días':'realizada'}</div></div></div>
+ <div class="bar" style="margin:10px 0 6px"><i style="width:${av*100}%"></i></div><div class="muted">${Math.round(av*100)}% del checklist · ${c.conf} confirmados · por cobrar ${money(saldo(b))}</div></div>`}
+function vInicio(){
+ const prox=S.bodas.filter(b=>b.fecha&&days(b.fecha)>=0).sort((a,b)=>a.fecha.localeCompare(b.fecha)),p=prox[0];
+ const pend=[];prox.forEach(b=>b.tareas.filter(t=>!t.hecho).slice(0,2).forEach(t=>pend.push([b,t])));
+ return`<h2>Hola, Fer ✨</h2>
+ ${p?`<div class="hero" onclick="go('boda/${p.id}')"><div style="font-size:11px;letter-spacing:3px;color:#f3e7d8">PRÓXIMA BODA</div><div class="n">${esc(p.novia)} & ${esc(p.novio)}</div><div class="cap" style="font-size:13px">${fdate(p.fecha)}</div><div style="margin-top:8px;font-size:30px;font-weight:600">${days(p.fecha)} <small style="font-size:12px;font-weight:400">días</small></div></div>`:''}
+ <div class="grid">${stat('Bodas próximas',prox.length)}${stat('Tareas pendientes',S.bodas.reduce((n,b)=>n+b.tareas.filter(t=>!t.hecho).length,0))}${stat('Por cobrar',money(S.bodas.reduce((n,b)=>n+saldo(b),0)))}${stat('Invitados confirmados',S.bodas.reduce((n,b)=>n+conteo(b).conf,0))}</div>
+ ${pend.length?`<h2>Lo que sigue</h2><div class="card">${pend.slice(0,6).map(([b,t])=>`<div class="row"><input type="checkbox" class="chk" onchange="tog('${b.id}','${t.id}')"><div class="f"><div>${esc(t.t)}</div><div class="muted">${esc(b.novia)} & ${esc(b.novio)} · ${esc(t.cuando)}</div></div></div>`).join('')}</div>`:''}
+ <h2>Próximas bodas</h2>${prox.map(bodaCard).join('')||'<p class="muted">No hay bodas próximas. Toca + para agregar una.</p>'}`}
+function vBodas(){const l=[...S.bodas].sort((a,b)=>(a.fecha||'9').localeCompare(b.fecha||'9'));return`<h2>Bodas</h2>${l.map(bodaCard).join('')||'<p class="muted">Toca + para registrar la primera boda.</p>'}`}
+const TABS={
+ resumen:b=>{const pag=sum(b.pagos,'monto'),comp=sum(b.proveedores,'costo'),pp=sum(b.proveedores,'pagado'),c=conteo(b),pres=+b.presupuesto||0;
+  return`<div class="card"><div class="muted">Paquete</div><b>${esc(b.paquete)}</b>${kv('Ceremonia',(b.ceremonia||'—')+(b.hora?' · '+b.hora:''))}${kv('Recepción',b.recepcion)}${kv('Invitados',`${c.conf} confirmados · ${b.invitadosEst} estimados`)}${kv('Novios',b.tel?`<a href="tel:${esc(b.tel)}">${esc(b.tel)}</a> · <a href="https://wa.me/${telWa(b.tel)}" target="_blank">WhatsApp</a>`:'—',true)}</div>
+  <div class="grid">${stat('Honorarios',money(b.precio))}${stat('Cobrado',money(pag))}${stat('Por cobrar',money(saldo(b)))}${stat('Presupuesto boda',money(pres))}</div>
+  <div class="card"><b>Presupuesto de la boda</b><div class="bar" style="margin:10px 0 6px"><i style="width:${pres?Math.min(100,comp/pres*100):0}%;${comp>pres&&pres?'background:var(--bad)':''}"></i></div>
+  <div class="muted">Comprometido con proveedores ${money(comp)} de ${money(pres)} · pagado ${money(pp)} · pendiente ${money(comp-pp)}</div></div>
+  ${b.notas?`<div class="card"><b>Notas</b><p style="margin-top:6px;white-space:pre-wrap">${esc(b.notas)}</p></div>`:''}
+  <div style="display:flex;gap:8px"><button class="btn alt" style="flex:1" onclick="formBoda('${b.id}')">Editar datos</button><button class="btn alt" style="color:var(--bad);border-color:var(--bad)" onclick="delBoda('${b.id}')">Eliminar</button></div>`},
+ checklist:b=>{const g=[];b.tareas.forEach(t=>{let x=g.find(y=>y.k===t.cuando);if(!x)g.push(x={k:t.cuando,ts:[]});x.ts.push(t)});
+  return g.map(x=>`<div class="card"><div class="muted" style="text-transform:uppercase;letter-spacing:1px;font-size:11px">${esc(x.k||'Sin fecha')}</div>${x.ts.map(t=>`<div class="row ${t.hecho?'done':''}"><input type="checkbox" class="chk" ${t.hecho?'checked':''} onchange="tog('${b.id}','${t.id}')"><div class="f">${esc(t.t)}</div><button class="icon" onclick="editItem('${b.id}','tarea','${t.id}')">✎</button></div>`).join('')}</div>`).join('')+`<button class="btn" onclick="editItem('${b.id}','tarea')">+ Agregar tarea</button>`},
+ proveedores:b=>{const comp=sum(b.proveedores,'costo'),pp=sum(b.proveedores,'pagado');
+  return`<div class="grid">${stat('Total contratado',money(comp))}${stat('Falta pagar',money(comp-pp))}</div><div class="card">${b.proveedores.map(p=>`<div class="row"><div class="f"><div><b>${esc(p.nombre)}</b> <span class="muted">· ${esc(p.cat)}</span></div><div class="muted">Pagado ${money(p.pagado)} de ${money(p.costo)}${p.costo-p.pagado>0?' · resta '+money(p.costo-p.pagado):' · liquidado ✓'}</div></div>${p.tel?`<a class="icon" href="https://wa.me/${telWa(p.tel)}" target="_blank">💬</a>`:''}<button class="icon" onclick="editItem('${b.id}','proveedor','${p.id}')">✎</button></div>`).join('')||'<p class="muted">Sin proveedores registrados.</p>'}</div><button class="btn" onclick="editItem('${b.id}','proveedor')">+ Agregar proveedor</button>`},
+ pagos:b=>`<div class="grid">${stat('Cobrado',money(sum(b.pagos,'monto')))}${stat('Por cobrar',money(saldo(b)))}</div><div class="card">${[...b.pagos].sort((x,y)=>x.fecha.localeCompare(y.fecha)).map(p=>`<div class="row"><div class="f"><div><b>${money(p.monto)}</b> · ${esc(p.concepto)}</div><div class="muted cap">${fdate(p.fecha,{day:'numeric',month:'short',year:'numeric'})}</div></div><button class="icon" onclick="editItem('${b.id}','pago','${p.id}')">✎</button></div>`).join('')||'<p class="muted">Sin pagos registrados.</p>'}</div><button class="btn" onclick="editItem('${b.id}','pago')">+ Registrar pago</button>`,
+ programa:b=>`<div class="card">${[...b.crono].sort((x,y)=>minutos(x.hora)-minutos(y.hora)).map(c=>`<div class="row"><b style="color:var(--oro);width:54px;flex:none">${esc(c.hora)}</b><div class="f">${esc(c.act)}</div><button class="icon" onclick="editItem('${b.id}','crono','${c.id}')">✎</button></div>`).join('')||'<p class="muted">Sin programa del día.</p>'}</div><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="editItem('${b.id}','crono')">+ Actividad</button>${b.crono.length?'':`<button class="btn alt" onclick="cargarPrograma('${b.id}')">Usar programa típico</button>`}</div>`,
+ invitados:b=>{const c=conteo(b);return`<div class="grid" style="grid-template-columns:repeat(4,1fr);gap:6px">${stat('Pases',c.pases)}${stat('Confirm.',c.conf)}${stat('Pend.',c.pend)}${stat('No van',c.no)}</div>
+  <div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn" style="flex:1" onclick="editItem('${b.id}','invitado')">+ Invitado</button><button class="btn alt" style="flex:1" onclick="masivo('${b.id}')">Pegar lista</button></div>
+  <div class="card">${b.invitados.map(g=>`<div class="row"><div class="f"><div><b>${esc(g.nombre)}</b></div><div class="muted">${g.pases} pase(s)${g.mesa?' · Mesa '+esc(g.mesa):''}${g.estado==='si'?' · vienen '+g.confirmados:''}</div></div><span class="pill ${g.estado}">${EST[g.estado]}</span><button class="icon" title="Enviar por WhatsApp" onclick="waInv('${b.id}','${g.id}')">💬</button><button class="icon" title="Copiar link" onclick="copiar(linkInv(B('${b.id}'),{id:'${g.id}'}))">🔗</button><button class="icon" onclick="editItem('${b.id}','invitado','${g.id}')">✎</button></div>`).join('')||'<p class="muted">Aún no hay invitados.</p>'}</div>`},
+ recepcion:b=>{const conf=b.invitados.filter(g=>g.estado==='si'),lleg=sum(b.invitados,'llegaron'),tc=sum(conf,'confirmados');
+  return`<div class="grid">${stat('Han llegado',lleg+' / '+tc)}${stat('Familias registradas',b.invitados.filter(g=>g.llegaron).length+' / '+conf.length)}</div>
+  <div class="bar" style="margin:-4px 0 12px"><i style="width:${tc?Math.min(100,lleg/tc*100):0}%"></i></div>
+  <div style="display:flex;gap:8px;margin-bottom:12px"><input id="rq" placeholder="🔍 Buscar invitado o mesa…" oninput="filtrar('${b.id}')" style="flex:1"><button class="btn" onclick="escanear('${b.id}')">📷 QR</button></div>
+  <div class="card" id="rlist">${listaRecep(b,'')}</div>`},
+ invitacion:b=>`<div class="card"><p style="margin-bottom:6px">Cada invitado recibe por WhatsApp un link personal con sus pases. Cuando confirma, su estado se actualiza solo en <b>Invitados</b>.</p>${kv('Frase',b.frase)}${kv('Vestimenta',b.dress)}${kv('Hashtag',b.hashtag)}</div>
+  <div style="display:flex;flex-direction:column;gap:8px"><button class="btn" onclick="go('inv/${b.id}')">👁 Ver invitación</button><button class="btn alt" onclick="formInv('${b.id}')">✎ Editar invitación</button><button class="btn alt" onclick="copiar(linkInv(B('${b.id}')))">🔗 Copiar link general</button></div>`
+};
+function vBoda(b,tab){const d=b.fecha?days(b.fecha):null,av=avance(b);
+ const T=[['resumen','Resumen'],['checklist','Checklist'],['proveedores','Proveedores'],['pagos','Pagos'],['programa','Programa'],['invitados','Invitados'],['invitacion','Invitación'],['recepcion','Recepción']];
+ if(!TABS[tab])tab='resumen';
+ return`<a href="#/bodas" class="muted" style="text-decoration:none;display:inline-block;margin-bottom:8px">← Bodas</a>
+ <div class="hero" style="cursor:default"><div class="n">${esc(b.novia)} & ${esc(b.novio)}</div><div class="cap" style="font-size:13px">${fdate(b.fecha)}</div><div style="display:flex;justify-content:space-between;margin-top:10px;font-size:13px"><span>${d===null?'Sin fecha':d>=0?d+' días restantes':'Boda realizada'}</span><span>${Math.round(av*100)}% listo</span></div><div class="bar" style="margin-top:6px;background:rgba(255,255,255,.25)"><i style="width:${av*100}%"></i></div></div>
+ <div class="tabs">${T.map(([k,l])=>`<a href="#/boda/${b.id}/${k}" class="${k===tab?'on':''}">${l}</a>`).join('')}</div>${TABS[tab](b)}`}
+function vAjustes(){return`<h2>Ajustes</h2>
+ <div class="card"><b>Respaldo</b><p class="muted" style="margin-top:4px">La información se guarda en este dispositivo. Descarga un respaldo de vez en cuando.</p><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" onclick="exportar()">Descargar respaldo</button><label class="btn alt" style="margin:0;font-size:15px;color:var(--vino)">Restaurar<input type="file" accept=".json,application/json" hidden onchange="importar(this)"></label></div></div>
+ <div class="card"><b>Datos de demostración</b><p class="muted" style="margin-top:4px">Borra todo y vuelve a cargar las bodas de ejemplo.</p><button class="btn alt" style="margin-top:10px" onclick="if(confirm('¿Borrar todo y reiniciar la demo?')){S=seed();save();render();toast('Demo reiniciada')}">Reiniciar demo</button></div>
+ <div class="card"><b>Instalar como app</b><p class="muted" style="margin-top:4px">En el celular: menú del navegador → «Agregar a pantalla de inicio».</p></div>`}
+function shell(c,sec){return`<header class="top"><div class="brand">Fer Quesada<small>WEDDING PLANNER</small></div></header><main>${c}</main>
+ ${sec===''||sec==='bodas'?'<button class="btn fab" onclick="formBoda()" aria-label="Nueva boda">+</button>':''}
+ <nav class="bottom">${[['','🏠','Inicio'],['bodas','💍','Bodas'],['ajustes','⚙️','Ajustes']].map(([k,i,l])=>`<a href="#/${k}" class="${sec===k||(k==='bodas'&&sec==='boda')?'on':''}"><i>${i}</i>${l}</a>`).join('')}</nav>`}
+
+/* ---------- Invitación pública ---------- */
+function lugar(t,n,h,m){return n?`<div class="sec" style="padding-top:8px"><div class="orn">✦</div><h3>${t}</h3><p>${esc(n)}</p>${h?`<p style="font-size:22px;color:var(--oro);margin-top:6px;font-family:'Cormorant Garamond',serif">${esc(h)} hrs</p>`:''}${m?`<a class="btn alt" style="display:inline-block;margin-top:12px;text-decoration:none" href="${esc(m)}" target="_blank">📍 Ver ubicación</a>`:''}</div>`:''}
+function rsvpHTML(b,g){
+ if(g&&g.estado==='si')return`<h3>¡Gracias, ${esc(g.nombre)}!</h3><p>Confirmaste <b>${g.confirmados}</b> lugar(es). ¡Te esperamos! 💛</p>
+  <div style="margin:16px auto 4px;padding:14px;border:1px dashed var(--oro);border-radius:12px"><div class="muted" style="letter-spacing:3px;font-size:10px">TU PASE DE ENTRADA</div><div style="width:180px;margin:8px auto">${qrSVG('FQ|'+b.id+'|'+g.id)}</div><div class="muted">Muéstralo en la recepción${g.mesa?` · <b style="color:var(--vino)">Mesa ${esc(g.mesa)}</b>`:''}<br>Código: <b>${g.id.toUpperCase()}</b></div></div><button class="btn alt" onclick="cambiar('${b.id}','${g.id}')">Cambiar respuesta</button>`;
+ if(g&&g.estado==='no')return`<h3>Te extrañaremos</h3><p>Gracias por avisarnos, ${esc(g.nombre)}.</p><button class="btn alt" onclick="cambiar('${b.id}','${g.id}')">Cambiar respuesta</button>`;
+ const opts=n=>Array.from({length:n},(_,i)=>`<option ${i+1===n?'selected':''}>${i+1}</option>`).join('');
+ return`<h3>Confirma tu asistencia</h3>${g?`<p>Hola <b>${esc(g.nombre)}</b>, hemos reservado <b>${g.pases}</b> lugar(es) en tu honor.</p><label>¿Cuántas personas asistirán?</label><select id="rp">${opts(g.pases)}</select>`
+  :`<label>Tu nombre</label><input id="rn" placeholder="Nombre o familia"><label>Número de personas</label><select id="rp">${opts(6).replace(' selected','')}</select>`}
+  <button class="btn" onclick="rsvp('${b.id}','${g?g.id:''}',true)">Asistiré</button><button class="btn alt" onclick="rsvp('${b.id}','${g?g.id:''}',false)">No podré asistir</button>`}
+function rsvp(bid,gid,si){const b=B(bid);let g=gid&&b.invitados.find(x=>x.id===gid);const n=+($('#rp')||{}).value||1;
+ if(!g){const nom=($('#rn').value||'').trim();if(!nom)return toast('Escribe tu nombre');g={id:uid(),nombre:nom,pases:n,tel:'',mesa:'',estado:'pendiente',confirmados:0};b.invitados.push(g);history.replaceState(null,'','#/inv/'+b.id+'/'+g.id)}
+ g.estado=si?'si':'no';g.confirmados=si?Math.min(n,g.pases):0;g.resp=new Date().toISOString();save();$('#rsvp').innerHTML=rsvpHTML(b,g)}
+function cambiar(bid,gid){const b=B(bid),g=b.invitados.find(x=>x.id===gid);$('#rsvp').innerHTML=rsvpHTML(b,{...g,estado:'pendiente'})}
+function renderInv(bid,gid){const b=B(bid);
+ if(!b){$('#app').innerHTML='<div class="inv"><div class="sec" style="padding-top:80px"><h3>Invitación no encontrada</h3></div></div>';return}
+ const g=gid&&b.invitados.find(x=>x.id===gid);
+ $('#app').innerHTML=`<div class="inv">
+ <div class="cover"><div class="orn">✦ ✦ ✦</div><div style="letter-spacing:5px;font-size:11px;margin-top:10px">NOS CASAMOS</div><div class="names">${esc(b.novia)}<br><span style="font-size:36px">&</span><br>${esc(b.novio)}</div><div class="cap" style="display:block;margin-top:14px;font-family:'Cormorant Garamond',serif;font-size:21px">${fdate(b.fecha)}</div><div class="cd" id="cd"></div></div>
+ <div class="sec"><p class="frase">${esc(b.frase)}</p></div>
+ ${lugar('Ceremonia',b.ceremonia,b.hora,b.mapaC)}${b.recepcion&&b.recepcion!==b.ceremonia?lugar('Recepción',b.recepcion,'',b.mapaR):''}
+ ${b.crono.length?`<div class="sec"><div class="orn">✦</div><h3>Itinerario</h3>${[...b.crono].sort((x,y)=>minutos(x.hora)-minutos(y.hora)).map(c=>`<div class="row" style="max-width:300px;margin:auto"><b style="color:var(--oro);width:58px;text-align:left">${esc(c.hora)}</b><span style="flex:1;text-align:left">${esc(c.act)}</span></div>`).join('')}</div>`:''}
+ <div class="sec"><div class="orn">✦</div><h3>Código de vestimenta</h3><p>${esc(b.dress)}</p>${b.hashtag?`<p style="margin-top:14px;color:var(--oro);font-weight:600">${esc(b.hashtag)}</p>`:''}</div>
+ <div class="rsvp" id="rsvp">${rsvpHTML(b,g)}</div>
+ <div class="muted" style="padding:16px 0 40px">Organiza<br><span style="font-family:'Great Vibes',cursive;font-size:28px;color:var(--vino)">Fer Quesada</span><br><span style="letter-spacing:3px;font-size:9px">WEDDING PLANNER</span><br><br><a href="#/boda/${b.id}/invitacion" style="color:var(--gris)">← volver al panel</a></div></div>`;
+ const tick=()=>{const el=$('#cd');if(!el)return clearInterval(cdT);let s=Math.max(0,(new Date(b.fecha+'T'+(b.hora||'12:00'))-new Date())/1000);
+  const u=[[Math.floor(s/86400),'DÍAS'],[Math.floor(s%86400/3600),'HRS'],[Math.floor(s%3600/60),'MIN'],[Math.floor(s%60),'SEG']];el.innerHTML=u.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')};
+ tick();cdT=setInterval(tick,1000)}
+
+/* ---------- Recepción el día de la boda ---------- */
+function qrSVG(t){try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return''}}
+function listaRecep(b,q){q=q.toLowerCase().trim();
+ const l=b.invitados.filter(g=>g.estado!=='no'&&(!q||g.nombre.toLowerCase().includes(q)||String(g.mesa).toLowerCase()===q||g.id.includes(q)))
+  .sort((x,y)=>(!!x.llegaron-!!y.llegaron)||x.nombre.localeCompare(y.nombre));
+ return l.map(g=>`<div class="row"><div class="f"><div><b>${esc(g.nombre)}</b></div><div class="muted">${g.mesa?'<b style="color:var(--vino)">Mesa '+esc(g.mesa)+'</b> · ':''}${g.estado==='si'?g.confirmados+' confirmados':'sin confirmar · '+g.pases+' pases'}${g.llegaron?' · llegaron '+g.llegaron+' a las '+esc(g.llegada):''}</div></div>
+  ${g.llegaron?`<span class="pill si">✓ Llegó</span><button class="icon" title="Deshacer" onclick="deshacer('${b.id}','${g.id}')">↺</button>`:`<button class="btn sm" onclick="checkin('${b.id}','${g.id}')">Llegó</button>`}</div>`).join('')||'<p class="muted">Sin resultados.</p>'}
+function filtrar(bid){$('#rlist').innerHTML=listaRecep(B(bid),$('#rq').value)}
+function checkin(bid,gid){const b=B(bid),g=b.invitados.find(x=>x.id===gid);if(!g)return toast('Pase no encontrado');
+ if(g.llegaron&&!confirm(`${g.nombre} ya se registró a las ${g.llegada}. ¿Registrar de nuevo?`))return;
+ openForm(`${esc(g.nombre)}${g.mesa?' · Mesa '+esc(g.mesa):''}`,[['n',`¿Cuántas personas llegaron? (pases: ${g.pases})`,'number'],['mesa','Mesa asignada']],{n:g.confirmados||g.pases,mesa:g.mesa},v=>{
+  g.llegaron=Math.max(1,v.n);g.mesa=v.mesa;g.llegada=new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+  if(g.estado!=='si'){g.estado='si';g.confirmados=g.llegaron}
+  save();const q=$('#rq')?$('#rq').value:'';render();if($('#rq')){$('#rq').value=q;filtrar(bid)}toast(`✓ ${g.nombre}${g.mesa?' → Mesa '+g.mesa:''}`)})}
+function deshacer(bid,gid){const g=B(bid).invitados.find(x=>x.id===gid);if(!confirm('¿Quitar el registro de llegada?'))return;g.llegaron=0;g.llegada='';save();render()}
+let scanner;
+function escanear(bid){
+ $('#modal').innerHTML=`<div class="bg"><div class="sheet"><h2>Escanear pase</h2><div id="reader" style="width:100%;min-height:240px;background:#000;border-radius:12px;overflow:hidden"></div><p class="muted" style="margin-top:8px">Apunta la cámara al QR de la invitación.</p><button class="btn alt" style="width:100%;margin-top:12px" onclick="pararScan()">Cerrar</button></div></div>`;
+ const iniciar=()=>{scanner=new Html5Qrcode('reader');scanner.start({facingMode:'environment'},{fps:10,qrbox:220},t=>{const[p,b,g]=t.split('|');pararScan();if(p!=='FQ'||b!==bid)return toast('El QR no es de esta boda');checkin(bid,g)}).catch(()=>{toast('No se pudo abrir la cámara');closeModal()})};
+ if(window.Html5Qrcode)return iniciar();
+ const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';s.onload=iniciar;s.onerror=()=>{toast('Sin conexión para el escáner; usa la búsqueda');closeModal()};document.head.appendChild(s)}
+function pararScan(){if(scanner){scanner.stop().catch(()=>{}).finally(()=>{scanner=null});}closeModal()}
+
+/* ---------- Router ---------- */
+function render(){clearInterval(cdT);const h=location.hash.replace(/^#\/?/,'').split('/');
+ if(h[0]==='inv')return renderInv(h[1],h[2]);
+ let c;if(h[0]==='bodas')c=vBodas();else if(h[0]==='boda'&&B(h[1]))c=vBoda(B(h[1]),h[2]||'resumen');else if(h[0]==='ajustes')c=vAjustes();else{h[0]='';c=vInicio()}
+ $('#app').innerHTML=shell(c,h[0])}
+addEventListener('hashchange',()=>{closeModal();render();scrollTo(0,0)});
+load();save();render();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
